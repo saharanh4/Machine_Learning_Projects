@@ -1,6 +1,6 @@
 # Machine Learning Projects
 
-A collection of nine end-to-end machine learning notebooks covering classification, regression, computer vision, NLP, time-series and automated pipelines.
+A collection of nine end-to-end machine learning notebooks covering classification, regression, computer vision, NLP, time-series, automated pipelines and DCGAN.
 
 ## Overview
 
