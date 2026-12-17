@@ -22,6 +22,7 @@ Each notebook is self-contained: it loads its own data from `Data/`, preprocesse
 │   ├── 7-Customer_Churn_Prediction.ipynb
 │   ├── 8-Stock_Price_Predicition.ipynb
 │   └── 9-ML_Pipeline.ipynb
+│   └── 10-ML_Pipeline.ipynb
 ├── LICENSE
 └── README.md
 ```
@@ -400,33 +401,7 @@ Top 3 models after hyperparameter tuning (5-fold CV RMSE on the training set):
 #### How to Run
 Run the notebook and answer the prompts. Load the saved model later with `joblib.load("artifacts/model.joblib")`, using the same scikit-learn version recorded in `metadata.json`.
 
-## Tech Stack
-
-- **Language:** Python 3.11.16
-- **Data:** pandas, NumPy
-- **Visualization:** Matplotlib, seaborn
-- **Classical ML:** scikit-learn, XGBoost
-- **Deep learning:** TensorFlow / Keras, PyTorch
-- **NLP:** Hugging Face Transformers, spaCy
-- **Utilities:** joblib, SciPy, Jupyter
-
-## Installation
-
-```bash
-git clone https://github.com/saharanh4/Machine_Learning_Projects.git
-cd Machine_Learning_Projects
-
-python -m venv venv
-source venv/bin/activate        # Windows: venv\Scripts\activate
-
-pip install pandas numpy matplotlib seaborn scipy scikit-learn xgboost \
-            tensorflow torch transformers spacy joblib jupyter
-python -m spacy download en_core_web_sm
-```
-
----
-
-### 4.10 Face Generation with DCGAN (CelebA)
+### 4.10 DCGAN (CelebA)
 
 #### Overview
 A Deep Convolutional GAN (DCGAN) in PyTorch that generates 64×64 human faces from random noise. The notebook trains two runs (a baseline and a label-smoothing variant), compares them with the Fréchet Inception Distance (FID), exports the generator, and explores its latent space.
@@ -518,6 +493,32 @@ Outputs are saved under `Notebooks/artifacts/GAN/<run name>/` (`checkpoints/`, `
 3. Notebook 9 asks for input in the terminal or cell prompt, so answer when it appears.
 4. Notebooks 5 and 6 train neural networks and run much faster on a GPU.
 
+## Tech Stack
+
+- **Language:** Python 3.11.16
+- **Data:** pandas, NumPy
+- **Visualization:** Matplotlib, seaborn
+- **Classical ML:** scikit-learn, XGBoost
+- **Deep learning:** TensorFlow / Keras, PyTorch
+- **NLP:** Hugging Face Transformers, spaCy
+- **Utilities:** joblib, SciPy, Jupyter
+
+## Installation
+
+```bash
+git clone https://github.com/saharanh4/Machine_Learning_Projects.git
+cd Machine_Learning_Projects
+
+python -m venv venv
+source venv/bin/activate        # Windows: venv\Scripts\activate
+
+pip install pandas numpy matplotlib seaborn scipy scikit-learn xgboost \
+            tensorflow torch transformers spacy joblib jupyter
+python -m spacy download en_core_web_sm
+```
+
+---
+
 ## Results Summary
 
 | # | Project | Task | Model | Metric | Score |
@@ -531,6 +532,7 @@ Outputs are saved under `Notebooks/artifacts/GAN/<run name>/` (`checkpoints/`, `
 | 7 | EV Purchase Prediction | Classification | Neural network | Kaggle public / private | 0.93766 / 0.93722 |
 | 8 | Stock Movement Prediction | Time-series classification | LSTM | Test accuracy | 48.9% |
 | 9 | ML Pipeline | Regression | XGBoost (auto-selected) | Test RMSE / R² | 26,083 / 0.911 |
+| 10 | Face Generation (DCGAN) | Generative | DCGAN | FID | 25.38 |
 
 ## License
 
