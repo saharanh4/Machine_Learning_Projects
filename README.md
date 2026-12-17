@@ -13,16 +13,16 @@ Each notebook is self-contained: it loads its own data from `Data/`, preprocesse
 ├── Data/                      # Datasets used by the notebooks
 ├── Notebooks/
 │   ├── artifacts/             # Output of notebook 9 (model.joblib, metadata.json)
-│   ├── 1-Iris_classification.ipynb
-│   ├── 2-Linear_Regression_Scratch.ipynb
-│   ├── 3-Titanic.ipynb
-│   ├── 4-Housing_price_predictor.ipynb
-│   ├── 5-Cat_Dog.ipynb
-│   ├── 6-Sentiment_analysis.ipynb
-│   ├── 7-Customer_Churn_Prediction.ipynb
-│   ├── 8-Stock_Price_Predicition.ipynb
-│   └── 9-ML_Pipeline.ipynb
-│   └── 10-ML_Pipeline.ipynb
+│   ├── 01-Iris_classification.ipynb
+│   ├── 02-Linear_Regression_Scratch.ipynb
+│   ├── 03-Titanic.ipynb
+│   ├── 04-Housing_price_predictor.ipynb
+│   ├── 05-Cat_Dog.ipynb
+│   ├── 06-Sentiment_analysis.ipynb
+│   ├── 07-Customer_Churn_Prediction.ipynb
+│   ├── 08-Stock_Price_Predicition.ipynb
+│   └── 09-ML_Pipeline.ipynb
+│   └── 10-DCGAN.ipynb
 ├── LICENSE
 └── README.md
 ```
