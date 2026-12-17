@@ -424,6 +424,89 @@ pip install pandas numpy matplotlib seaborn scipy scikit-learn xgboost \
 python -m spacy download en_core_web_sm
 ```
 
+---
+
+### 4.10 Face Generation with DCGAN (CelebA)
+
+#### Overview
+A Deep Convolutional GAN (DCGAN) in PyTorch that generates 64×64 human faces from random noise. The notebook trains two runs (a baseline and a label-smoothing variant), compares them with the Fréchet Inception Distance (FID), exports the generator, and explores its latent space.
+
+#### Dataset
+CelebA (`jessicali9530/celeba-dataset` on Kaggle), 202,599 face images, stored in `Data/celeba/`. The notebook downloads it automatically through `kagglehub` when fewer than 202,599 images are found. CelebA is intended for non-commercial research use, so check its terms before reusing it.
+
+#### Data Pipeline
+Each image is center-cropped to 148×148, resized to 64×64, converted to a tensor and normalized to [-1, 1] (matching the generator's `Tanh` output). Batches of 128 are shuffled, with `drop_last=True` and 4 workers.
+
+#### Model Architecture
+**Generator:** a 100-dimensional noise vector is upsampled by five `ConvTranspose2d` layers (512 → 256 → 128 → 64 → 3 channels, 4×4 → 64×64), each followed by `BatchNorm` and `ReLU`, with a `Tanh` output.
+
+**Discriminator:** four strided `Conv2d` layers (64 → 128 → 256 → 512 channels) with `LeakyReLU(0.2)` and `BatchNorm` (except the first layer), then a final convolution that outputs one logit per image.
+
+Both networks use normal weight initialization (mean 0, std 0.02).
+
+#### Training Configuration
+| Parameter | Value |
+|---|---|
+| Loss | `BCEWithLogitsLoss` |
+| Optimizer | Adam (both networks) |
+| Learning rate | 2e-4 |
+| Betas | (0.5, 0.999) |
+| Batch size | 128 |
+| Latent dimension | 100 |
+| Epochs | 25 |
+| Seed | 42 |
+
+Each step updates the discriminator on real and generated images, then updates the generator to make the discriminator label its fakes as real. A fixed noise batch of 64 vectors produces a sample grid after every epoch, and checkpoints are saved every 5 epochs (plus a resumable `latest.pt`).
+
+#### Label Smoothing Experiment
+| Run | Real label used by the discriminator |
+|---|---|
+| `baseline_25ep` | 1.0 |
+| `label_smooth` | 0.9 (one-sided label smoothing) |
+
+The generator's target label stays at 1 in both runs.
+
+#### Evaluation (FID)
+FID is computed with `torchmetrics` (2,048-dimensional Inception features) between 10,000 real images and 10,000 generated images. The real images are the first 10,000 in file order, and the real statistics are computed once and reused for both runs. The generated images use a fixed seed (123) and the generator in train mode, the same BatchNorm mode used for the sample grids. Each run's score is saved to `fid.json`.
+
+#### Latent Space Experiments
+- **Interpolation:** 6 random pairs of noise vectors, blended in 10 steps with linear interpolation and with spherical interpolation (slerp).
+- **Diversity:** four grids of 64 samples from different seeds (1 to 4).
+
+#### Exported Generator
+The generator weights and the settings needed to rebuild it are saved to `Notebooks/export/generator.pt`. By default the exported model is the baseline run at epoch 25. `generate_images()` loads it and produces sample grids in either train or eval BatchNorm mode.
+
+#### Results
+| Run | Epochs | FID (10,000 images, lower is better) |
+|---|---|---|
+| `baseline_25ep` | 25 | `[FILL]` |
+| `label_smooth` | 25 | `[FILL]` |
+
+Generated faces from the exported baseline generator:
+
+![Generated samples](Notebooks/export/sample_train.png)
+
+Spherical interpolation between pairs of random faces:
+
+![Slerp interpolation](Notebooks/export/latent/interp_slerp.png)
+
+Outputs are saved under `Notebooks/artifacts/GAN/<run name>/` (`checkpoints/`, `samples/`, `plots/`, `config.json`, `fid.json`) and `Notebooks/export/`.
+
+#### How to Run
+1. Install the extra dependencies: `pip install torchvision torchmetrics[image] kagglehub pillow`. Kaggle credentials may be needed for the dataset download.
+2. Open `Notebooks/10-[FILL: notebook name].ipynb` and run the cells in order. The first run downloads CelebA into `Data/celeba/`.
+3. A GPU is strongly recommended. Training 25 epochs on CPU is impractical.
+4. To train the baseline, run:
+   ```python
+   cfg_base = replace(cfg, RUN_NAME="baseline_25ep")
+   cfg_base.make_dirs(); cfg_base.save()
+   netG, netD, optG, optD = build(cfg_base)
+   history = train(cfg_base)
+   ```
+5. The label-smoothing cell refuses to overwrite an existing run, so change `RUN_NAME` to train it again.
+6. To continue an interrupted run, call `train(cfg, resume=True)`.
+7. Run the FID and export cells only after the `baseline_25ep` and `label_smooth` runs both have an `epoch_025.pt` checkpoint.
+
 ## How to Run the Notebooks
 
 1. Start Jupyter **from inside the `Notebooks/` folder**, because every notebook reads data through the relative path `../Data/`:
