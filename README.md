@@ -4,7 +4,7 @@ A collection of nine end-to-end machine learning notebooks covering classificati
 
 ## Overview
 
-Each notebook is self-contained: it loads its own data from `Data/`, preprocesses it, trains one or more models and reports evaluation metrics. The projects progress from a from-scratch implementation of linear regression to a fine-tuned BERT model and a reusable automated ML pipeline.
+Each notebook is self-contained: it loads its own data from `Data/`, preprocesses it, trains one or more models and reports evaluation metrics.
 
 ## Repository Structure
 
